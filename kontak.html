@@ -6,6 +6,7 @@
     <title>Kontak Coffee Waktu - Website UMKM</title>
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/form.js" defer></script>
+    <script src="js/newsletter.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#konten">Lewati ke konten utama</a>
@@ -21,66 +22,149 @@
         </ul>
       </nav>
     </header>
-    
+
     <main id="konten" class="page">
       <h1>Hubungi Coffee Waktu</h1>
       <p>Silakan kirim pertanyaan tentang produk, pesanan, atau kerja sama.</p>
-      
-      <form id="form-kontak" action="#" method="post">
-        
+
+      <form id="form-kontak" action="#" method="post" novalidate>
         <div class="field">
           <label for="nama">Nama lengkap</label>
-          <input id="nama" name="nama" type="text" autocomplete="name" required minlength="3" />
+          <input
+            id="nama"
+            name="nama"
+            type="text"
+            autocomplete="name"
+            required
+            minlength="3"
+            aria-describedby="nama-error"
+          />
+          <p id="nama-error" class="field-error" aria-live="polite"></p>
         </div>
-        
+
         <div class="field">
           <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required />
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            aria-describedby="email-error"
+          />
+          <p id="email-error" class="field-error" aria-live="polite"></p>
         </div>
 
         <div class="field">
           <label for="whatsapp">Nomor WhatsApp</label>
-          <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" required />
-          <small style="display:block; margin-top:2px; color:#555;">Contoh: 081234567890</small>
+          <input
+            id="whatsapp"
+            name="whatsapp"
+            type="tel"
+            autocomplete="tel"
+            required
+            pattern="08[0-9]{8,11}"
+            aria-describedby="whatsapp-hint whatsapp-error"
+          />
+          <small id="whatsapp-hint" class="field-hint">Contoh: 081234567890 (10–13 digit, diawali 08)</small>
+          <p id="whatsapp-error" class="field-error" aria-live="polite"></p>
         </div>
 
         <div class="field">
           <label for="paket">Paket yang diminati</label>
-          <select id="paket" name="paket" required>
+          <select id="paket" name="paket" required aria-describedby="paket-error">
             <option value="">Pilih paket</option>
             <option value="rumahan">Paket rumahan</option>
             <option value="kantor">Paket kantor</option>
             <option value="reseller">Paket reseller</option>
           </select>
+          <p id="paket-error" class="field-error" aria-live="polite"></p>
         </div>
 
-        <fieldset>
+        <fieldset id="fieldset-topik" aria-describedby="topik-error">
           <legend>Topik pertanyaan</legend>
           <label><input type="radio" name="topik" value="produk" required /> Informasi produk</label>
           <label><input type="radio" name="topik" value="pesanan" /> Status pesanan</label>
           <label><input type="radio" name="topik" value="kerja-sama" /> Kerja sama</label>
         </fieldset>
+        <p id="topik-error" class="field-error" aria-live="polite"></p>
 
-        <fieldset>
+        <fieldset id="fieldset-waktu" aria-describedby="waktu-kontak-error">
           <legend>Waktu preferensi kontak</legend>
           <label><input type="radio" name="waktu_kontak" value="Pagi (08:00 - 12:00)" required /> Pagi (08:00 - 12:00)</label>
           <label><input type="radio" name="waktu_kontak" value="Siang (13:00 - 15:00)" /> Siang (13:00 - 15:00)</label>
           <label><input type="radio" name="waktu_kontak" value="Sore (16:00 - 18:00)" /> Sore (16:00 - 18:00)</label>
         </fieldset>
+        <p id="waktu-kontak-error" class="field-error" aria-live="polite"></p>
 
         <div class="field">
           <label for="pesan">Pesan</label>
-          <textarea id="pesan" name="pesan" rows="5" required minlength="10"></textarea>
+          <textarea
+            id="pesan"
+            name="pesan"
+            rows="5"
+            required
+            minlength="20"
+            aria-describedby="pesan-error"
+          ></textarea>
+          <p id="pesan-error" class="field-error" aria-live="polite"></p>
         </div>
-        
-        <button type="submit" style="margin-top: 15px; padding: 10px 20px; cursor: pointer;">Kirim Pesan (Preview)</button>
+
+        <div class="field field-checkbox">
+          <label class="checkbox-label" for="setuju">
+            <input
+              id="setuju"
+              name="setuju"
+              type="checkbox"
+              required
+              aria-describedby="setuju-error"
+            />
+            Saya menyetujui bahwa data dummy pada form ini ditampilkan pada area preview lokal.
+          </label>
+          <p id="setuju-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+
+        <div class="form-actions">
+          <button type="submit">Kirim Pesan (Preview)</button>
+          <button type="button" id="simpan-preferensi" class="button-secondary">Simpan Preferensi</button>
+          <button type="button" id="hapus-preferensi" class="button-secondary">Hapus Preferensi</button>
+        </div>
+        <p id="preferensi-status" class="preferensi-status" aria-live="polite"></p>
       </form>
 
-      <section aria-labelledby="preview-title" style="margin-top: 40px;">
+      <section class="preview-section" aria-labelledby="preview-title">
         <h2 id="preview-title">Preview Data</h2>
         <pre id="preview-form" aria-live="polite">Data form akan muncul setelah formulir dikirim.</pre>
       </section>
+
+      <section class="newsletter-section" aria-labelledby="newsletter-title">
+        <h2 id="newsletter-title">Info Promo &amp; Rilis Biji Kopi (Newsletter Lokal)</h2>
+        <p>Simpan email Anda secara lokal di browser untuk mendapatkan informasi promo Coffee Waktu.</p>
+        <form id="form-newsletter" action="#" method="post" novalidate>
+          <div class="field">
+            <label for="newsletter-email">Email Newsletter</label>
+            <input
+              id="newsletter-email"
+              name="newsletter_email"
+              type="email"
+              autocomplete="email"
+              required
+              aria-describedby="newsletter-error"
+              placeholder="contoh@email.com"
+            />
+            <p id="newsletter-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="form-actions">
+            <button type="submit">Simpan Langganan</button>
+            <button type="button" id="hapus-newsletter" class="button-secondary">Hapus Langganan</button>
+          </div>
+          <p id="newsletter-status" class="form-feedback" aria-live="polite"></p>
+        </form>
+      </section>
     </main>
+
     <footer class="site-footer">
       <p>&copy; 2026 Coffee Waktu. Data pada halaman ini bersifat dummy.</p>
     </footer>

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "kopi-tubruk-signature",
+    "name": "Kopi Tubruk Signature",
+    "category": "Seduh Rumahan",
+    "price": 45000,
+    "stock": 12,
+    "featured": true,
+    "description": "Karakter cokelat dan kacang dengan body yang kuat untuk teman memulai hari."
+  },
+  {
+    "id": "cold-brew-aren",
+    "name": "Cold Brew Aren",
+    "category": "Minuman Dingin",
+    "price": 22000,
+    "stock": 4,
+    "featured": false,
+    "description": "Kopi dingin dengan rasa ringan dan manis gula aren yang seimbang."
+  },
+  {
+    "id": "paket-seduh-rumahan",
+    "name": "Paket Seduh Rumahan",
+    "category": "Paket Bundling",
+    "price": 75000,
+    "stock": 0,
+    "featured": false,
+    "description": "Kopi 250 gram, kertas filter, dan panduan seduh praktis untuk pemula."
+  },
+  {
+    "id": "paket-kantor-mingguan",
+    "name": "Paket Kantor Mingguan",
+    "category": "Paket Bundling",
+    "price": 150000,
+    "stock": 20,
+    "featured": true,
+    "description": "Stok biji kopi pilihan untuk kebutuhan seduh satu kantor selama seminggu."
+  }
+]

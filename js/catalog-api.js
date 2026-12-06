@@ -42,7 +42,7 @@ function setStatus(state, message) {
 
 function createProductCard(product) {
   const col = document.createElement("article");
-  col.className = "col-md-6 col-lg-4";
+  col.className = "col-md-6";
 
   const card = document.createElement("div");
   card.className = "card js-product-card h-100 shadow-sm";

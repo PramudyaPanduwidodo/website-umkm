@@ -172,7 +172,9 @@ p, li {
   margin-top: var(--space-2);
 }
 
-.button, button, [type="submit"] {
+.button,
+button:not(.btn):not(.accordion-button):not(.filter-button),
+[type="submit"] {
   display: inline-block;
   padding: var(--space-2) var(--space-3);
   color: var(--color-text);
@@ -186,8 +188,10 @@ p, li {
   transition: background 0.2s;
 }
 
-.button:hover, button:hover, [type="submit"]:hover { 
-  background: #ffc233; 
+.button:hover,
+button:not(.btn):not(.accordion-button):not(.filter-button):hover,
+[type="submit"]:hover {
+  background: #ffc233;
 }
 
 .info-card, .product-card, .media-card, table, form {
@@ -784,4 +788,64 @@ section[aria-labelledby="produk-dinamis-title"] .eyebrow {
   background: #fee2e2;
   color: #991b1b;
   font-weight: 700;
+}
+
+.produk-intro .eyebrow {
+  color: var(--color-secondary);
+}
+
+caption {
+  caption-side: top;
+}
+
+.js-product-grid.row {
+  display: flex;
+  gap: 0;
+}
+
+.card.product-card,
+.card.js-product-card {
+  margin-block: 0;
+  padding: 0;
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.card.product-card h3,
+.card.js-product-card h3 {
+  color: var(--color-primary-strong);
+}
+
+.btn-primary {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--color-primary-strong);
+  --bs-btn-hover-border-color: var(--color-primary-strong);
+  --bs-btn-active-bg: var(--color-primary-strong);
+  --bs-btn-active-border-color: var(--color-primary-strong);
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--color-primary-strong);
+  --bs-btn-border-color: var(--color-border);
+  --bs-btn-hover-color: var(--color-primary-strong);
+  --bs-btn-hover-bg: var(--color-surface-soft);
+  --bs-btn-hover-border-color: var(--color-primary);
+}
+
+.accordion {
+  --bs-accordion-border-color: var(--color-border);
+  --bs-accordion-border-radius: var(--radius-md);
+  --bs-accordion-active-color: var(--color-primary-strong);
+  --bs-accordion-active-bg: var(--color-surface-soft);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+}
+
+.btn:focus-visible,
+.accordion-button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
 }

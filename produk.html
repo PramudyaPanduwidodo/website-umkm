@@ -4,8 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Produk Coffee Waktu - Website UMKM</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/style.css" />
-    <script type="module" src="js/catalog-api.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#konten">Lewati ke konten utama</a>
@@ -21,26 +28,37 @@
         </ul>
       </nav>
     </header>
-    
-    <main id="konten" class="page">
-      <h1>Produk Coffee Waktu</h1>
-      <p>Pilih produk sesuai kebutuhan seduh harian, kantor, atau hadiah.</p>
-      
-      <section aria-labelledby="kategori-title">
-        <h2 id="kategori-title">Kategori Produk</h2>
-        <ul>
-          <li>Paket seduh rumahan</li>
-          <li>Paket kantor mingguan</li>
-          <li>Paket tester untuk pelanggan baru</li>
-        </ul>
+
+    <main id="konten" class="page container py-5">
+      <section class="produk-intro row align-items-center g-4 mb-5" aria-labelledby="produk-page-title">
+        <div class="col-md-7">
+          <p class="eyebrow mb-2">Katalog UMKM Coffee Waktu</p>
+          <h1 id="produk-page-title" class="mb-3">Produk Coffee Waktu</h1>
+          <p class="mb-0">
+            Pilih produk sesuai kebutuhan seduh harian, stok kantor, atau hadiah untuk rekan dan keluarga.
+          </p>
+        </div>
+        <div class="col-md-5">
+          <div class="p-4 rounded-4 bg-white border shadow-sm">
+            <h2 id="kategori-title" class="h5 mb-3">
+              <i class="bi bi-cup-hot me-2" aria-hidden="true"></i>Kategori Produk
+            </h2>
+            <ul class="mb-0 ps-3">
+              <li>Paket seduh rumahan</li>
+              <li>Paket kantor mingguan</li>
+              <li>Paket tester untuk pelanggan baru</li>
+            </ul>
+          </div>
+        </div>
       </section>
 
-      <section aria-labelledby="produk-dinamis-title">
-        <p class="eyebrow">Katalog Interaktif</p>
-        <h2 id="produk-dinamis-title">Produk dari Data JSON</h2>
-        <p id="catalog-status" class="catalog-status" aria-live="polite">Produk belum dimuat.</p>
-        <p id="produk-ringkasan">Menunggu data produk.</p>
-        <p id="produk-unggulan">Produk unggulan akan muncul setelah data dimuat.</p>
+      <section class="mb-5" aria-labelledby="produk-dinamis-title">
+        <p class="eyebrow mb-1">Katalog Interaktif</p>
+        <h2 id="produk-dinamis-title" class="mb-3">Produk dari Data JSON</h2>
+        <p id="catalog-status" class="catalog-status mb-2" aria-live="polite">Produk belum dimuat.</p>
+        <p id="produk-ringkasan" class="mb-1">Menunggu data produk.</p>
+        <p id="produk-unggulan" class="mb-3">Produk unggulan akan muncul setelah data dimuat.</p>
+
         <div class="filter-bar" aria-label="Filter kategori produk">
           <button type="button" class="filter-button is-active" data-filter="Semua">Semua</button>
           <button type="button" class="filter-button" data-filter="Seduh Rumahan">Seduh Rumahan</button>
@@ -48,57 +66,150 @@
           <button type="button" class="filter-button" data-filter="Paket Bundling">Paket Bundling</button>
           <button type="button" class="filter-button" data-filter="Paket Tester">Paket Tester</button>
         </div>
-        <div id="produk-dinamis" class="js-product-grid" aria-live="polite"></div>
+
+        <div id="produk-dinamis" class="js-product-grid row g-4" aria-live="polite"></div>
       </section>
 
-      <section aria-labelledby="produk-pilihan-title">
-        <h2 id="produk-pilihan-title">Produk Pilihan</h2>
-        <div class="product-grid">
-          <article class="product-card">
-            <span class="product-badge">Terlaris</span>
-            <h3>Kopi Tubruk Signature</h3>
-            <p>Karakter cokelat dan kacang dengan body yang kuat.</p>
-            <p class="price">Rp45.000</p>
-            <div class="card-actions">
-              <a class="button" href="kontak.html">Tanya produk</a>
-              <a href="#harga-title">Lihat tabel harga</a>
+      <section class="mb-5" aria-labelledby="produk-pilihan-title">
+        <h2 id="produk-pilihan-title" class="mb-4">Produk Pilihan</h2>
+        <div class="row g-4">
+          <article class="col-md-6 col-lg-4">
+            <div class="card product-card h-100 shadow-sm">
+              <div class="card-body d-flex flex-column gap-2">
+                <span class="badge text-bg-warning align-self-start">Terlaris</span>
+                <h3 class="h5 card-title mb-0">Kopi Tubruk Signature</h3>
+                <p class="card-text mb-0">Karakter cokelat dan kacang dengan body yang kuat.</p>
+                <p class="price mb-3">Rp45.000</p>
+                <div class="card-actions mt-auto">
+                  <a class="btn btn-primary btn-sm" href="kontak.html">
+                    <i class="bi bi-chat-dots me-1" aria-hidden="true"></i>Tanya produk
+                  </a>
+                  <a class="btn btn-outline-secondary btn-sm" href="#harga-title">Lihat tabel harga</a>
+                </div>
+              </div>
             </div>
           </article>
-          <article class="product-card">
-            <span class="product-badge">Segar</span>
-            <h3>Cold Brew Aren</h3>
-            <p>Kopi dingin dengan rasa ringan dan manis aren seimbang.</p>
-            <p class="price">Rp22.000</p>
-            <div class="card-actions">
-              <a class="button" href="kontak.html">Tanya produk</a>
-              <a href="#harga-title">Lihat tabel harga</a>
+
+          <article class="col-md-6 col-lg-4">
+            <div class="card product-card h-100 shadow-sm">
+              <div class="card-body d-flex flex-column gap-2">
+                <span class="badge text-bg-success align-self-start">Segar</span>
+                <h3 class="h5 card-title mb-0">Cold Brew Aren</h3>
+                <p class="card-text mb-0">Kopi dingin dengan rasa ringan dan manis aren seimbang.</p>
+                <p class="price mb-3">Rp22.000</p>
+                <div class="card-actions mt-auto">
+                  <a class="btn btn-primary btn-sm" href="kontak.html">
+                    <i class="bi bi-chat-dots me-1" aria-hidden="true"></i>Tanya produk
+                  </a>
+                  <a class="btn btn-outline-secondary btn-sm" href="#harga-title">Lihat tabel harga</a>
+                </div>
+              </div>
             </div>
           </article>
-          <article class="product-card">
-            <span class="product-badge">Hemat</span>
-            <h3>Paket Seduh Rumahan</h3>
-            <p>Kopi 250 gram, filter, dan panduan seduh untuk pemula.</p>
-            <p class="price">Rp75.000</p>
-            <div class="card-actions">
-              <a class="button" href="kontak.html">Tanya produk</a>
-              <a href="#harga-title">Lihat tabel harga</a>
+
+          <article class="col-md-6 col-lg-4">
+            <div class="card product-card h-100 shadow-sm">
+              <div class="card-body d-flex flex-column gap-2">
+                <span class="badge text-bg-info align-self-start">Hemat</span>
+                <h3 class="h5 card-title mb-0">Paket Seduh Rumahan</h3>
+                <p class="card-text mb-0">Kopi 250 gram, filter, dan panduan seduh untuk pemula.</p>
+                <p class="price mb-3">Rp75.000</p>
+                <div class="card-actions mt-auto">
+                  <a class="btn btn-primary btn-sm" href="kontak.html">
+                    <i class="bi bi-chat-dots me-1" aria-hidden="true"></i>Tanya produk
+                  </a>
+                  <a class="btn btn-outline-secondary btn-sm" href="#harga-title">Lihat tabel harga</a>
+                </div>
+              </div>
             </div>
           </article>
-          <article class="product-card">
-            <span class="product-badge">Kantor</span>
-            <h3>Paket Kantor Mingguan</h3>
-            <p>Stok kopi untuk kebutuhan seduh satu kantor selama seminggu.</p>
-            <p class="price">Rp150.000</p>
-            <div class="card-actions">
-              <a class="button" href="kontak.html">Tanya produk</a>
-              <a href="#harga-title">Lihat tabel harga</a>
+
+          <article class="col-md-6 col-lg-4">
+            <div class="card product-card h-100 shadow-sm">
+              <div class="card-body d-flex flex-column gap-2">
+                <span class="badge text-bg-secondary align-self-start">Kantor</span>
+                <h3 class="h5 card-title mb-0">Paket Kantor Mingguan</h3>
+                <p class="card-text mb-0">Stok kopi untuk kebutuhan seduh satu kantor selama seminggu.</p>
+                <p class="price mb-3">Rp150.000</p>
+                <div class="card-actions mt-auto">
+                  <a class="btn btn-primary btn-sm" href="kontak.html">
+                    <i class="bi bi-chat-dots me-1" aria-hidden="true"></i>Tanya produk
+                  </a>
+                  <a class="btn btn-outline-secondary btn-sm" href="#harga-title">Lihat tabel harga</a>
+                </div>
+              </div>
             </div>
           </article>
         </div>
       </section>
 
+      <section class="my-5" aria-labelledby="faq-title">
+        <h2 id="faq-title" class="mb-3">FAQ Produk</h2>
+        <div class="accordion shadow-sm" id="faqProduk">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq-pesan"
+                aria-expanded="true"
+                aria-controls="faq-pesan"
+              >
+                Bagaimana cara memesan produk Coffee Waktu?
+              </button>
+            </h3>
+            <div id="faq-pesan" class="accordion-collapse collapse show" data-bs-parent="#faqProduk">
+              <div class="accordion-body">
+                Pesanan dapat dikirim melalui halaman <a href="kontak.html">Kontak</a>. Admin akan mengonfirmasi ketersediaan stok, pilihan gilingan, dan ongkos kirim.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq-simpan"
+                aria-expanded="false"
+                aria-controls="faq-simpan"
+              >
+                Bagaimana cara menyimpan kopi agar aromanya tetap terjaga?
+              </button>
+            </h3>
+            <div id="faq-simpan" class="accordion-collapse collapse" data-bs-parent="#faqProduk">
+              <div class="accordion-body">
+                Simpan bubuk atau biji kopi di wadah kedap udara, jauh dari sinar matahari langsung, dan hindari tempat lembap. Untuk Cold Brew Aren, simpan di lemari pendingin dan konsumsi dalam 3 hari.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq-kantor"
+                aria-expanded="false"
+                aria-controls="faq-kantor"
+              >
+                Apakah tersedia langganan rutin untuk paket kantor?
+              </button>
+            </h3>
+            <div id="faq-kantor" class="accordion-collapse collapse" data-bs-parent="#faqProduk">
+              <div class="accordion-body">
+                Ya, Paket Kantor Mingguan dapat dipesan rutin setiap minggu dengan pilihan profil sangrai sesuai kebutuhan tim Anda.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="harga-title">
-        <h2 id="harga-title">Daftar Harga Lengkap</h2>
+        <h2 id="harga-title" class="mb-3">Daftar Harga Lengkap</h2>
         <div class="table-scroll" role="region" aria-labelledby="daftar-harga-caption" tabindex="0">
           <table>
             <caption id="daftar-harga-caption">Daftar harga produk Coffee Waktu</caption>
@@ -135,9 +246,15 @@
         </div>
       </section>
     </main>
-    
+
     <footer class="site-footer">
       <p>&copy; 2026 Coffee Waktu. Data pada halaman ini bersifat dummy.</p>
     </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      defer
+    ></script>
+    <script type="module" src="js/catalog-api.js"></script>
   </body>
 </html>

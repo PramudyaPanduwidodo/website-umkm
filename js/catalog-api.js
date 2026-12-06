@@ -33,7 +33,7 @@ function statusStok(stok) {
 
 function setStatus(state, message) {
   if (!catalogStatus) return;
-  catalogStatus.className = "catalog-status";
+  catalogStatus.className = "catalog-status mb-2";
   if (state) {
     catalogStatus.classList.add(state);
   }
@@ -41,28 +41,36 @@ function setStatus(state, message) {
 }
 
 function createProductCard(product) {
-  const card = document.createElement("article");
-  card.classList.add("js-product-card");
+  const col = document.createElement("article");
+  col.className = "col-md-6 col-lg-4";
+
+  const card = document.createElement("div");
+  card.className = "card js-product-card h-100 shadow-sm";
+
+  const body = document.createElement("div");
+  body.className = "card-body d-flex flex-column gap-2";
 
   if (product.featured) {
     const featuredBadge = document.createElement("span");
-    featuredBadge.classList.add("featured-badge");
+    featuredBadge.className = "featured-badge align-self-start";
     featuredBadge.textContent = "Unggulan";
-    card.append(featuredBadge);
+    body.append(featuredBadge);
   }
 
   const title = document.createElement("h3");
+  title.className = "h5 card-title mb-0";
   title.textContent = product.name;
 
   const category = document.createElement("p");
-  category.classList.add("category-note");
+  category.className = "category-note small text-muted mb-0";
   category.textContent = `Kategori: ${product.category}`;
 
   const desc = document.createElement("p");
+  desc.className = "card-text mb-0";
   desc.textContent = product.description;
 
   const price = document.createElement("p");
-  price.classList.add("price");
+  price.className = "price mb-1 mt-auto";
   price.textContent = formatRupiah(product.price);
 
   const stock = document.createElement("span");
@@ -73,25 +81,37 @@ function createProductCard(product) {
   }
   stock.textContent = `${status.label} (${product.stock})`;
 
-  card.append(title, category, desc, price, stock);
-  return card;
+  body.append(title, category, desc, price, stock);
+  card.append(body);
+  col.append(card);
+  return col;
 }
 
 function createEmptyState(category) {
+  const col = document.createElement("div");
+  col.className = "col-12";
+
   const empty = document.createElement("p");
-  empty.classList.add("empty-state");
+  empty.className = "empty-state mb-0";
   empty.textContent =
     category === "Semua"
       ? "Belum ada produk pada data JSON."
       : `Belum ada produk pada kategori "${category}".`;
-  return empty;
+
+  col.append(empty);
+  return col;
 }
 
 function createErrorState(message) {
+  const col = document.createElement("div");
+  col.className = "col-12";
+
   const errorBox = document.createElement("p");
-  errorBox.classList.add("error-state");
+  errorBox.className = "error-state mb-0";
   errorBox.textContent = `Terjadi kesalahan saat mengambil katalog: ${message}`;
-  return errorBox;
+
+  col.append(errorBox);
+  return col;
 }
 
 function updateFeaturedSummary(items) {
